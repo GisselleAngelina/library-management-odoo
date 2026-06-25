@@ -1,0 +1,108 @@
+<odoo>
+  <record id="view_library_dashboard_form" model="ir.ui.view">
+    <field name="name">library.dashboard.form</field>
+    <field name="model">library.dashboard</field>
+    <field name="arch" type="xml">
+      <form string="Dashboard Perpustakaan" create="false" edit="false" delete="false">
+        <sheet>
+          <div style="padding: 24px;">
+
+            <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #8f8f8f; margin-bottom: 16px;">Koleksi Buku</p>
+            <div class="row" style="margin-bottom: 32px;">
+
+              <div class="col-lg-3 col-md-6" style="padding: 0 8px 16px;">
+                <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #4A90D9; padding: 24px 20px;">
+                  <div style="font-size: 36px; font-weight: 700; color: #4A90D9; line-height: 1;">
+                    <field name="total_books"/>
+                  </div>
+                  <div style="font-size: 13px; color: #888; margin-top: 6px; margin-bottom: 16px;">Total Judul Buku</div>
+                  <button name="action_view_books" type="object"
+                    style="font-size: 12px; padding: 5px 14px; border-radius: 6px; border: 1.5px solid #4A90D9; color: #4A90D9; background: transparent; cursor: pointer;">
+                    Lihat Semua
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6" style="padding: 0 8px 16px;">
+                <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #27AE60; padding: 24px 20px;">
+                  <div style="font-size: 36px; font-weight: 700; color: #27AE60; line-height: 1;">
+                    <field name="total_stock"/>
+                  </div>
+                  <div style="font-size: 13px; color: #888; margin-top: 6px;">Total Stok Tersedia</div>
+                </div>
+              </div>
+
+            </div>
+
+            <p style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #8f8f8f; margin-bottom: 16px;">Peminjaman</p>
+            <div class="row">
+
+              <div class="col-lg-3 col-md-6" style="padding: 0 8px 16px;">
+                <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #F39C12; padding: 24px 20px;">
+                  <div style="font-size: 36px; font-weight: 700; color: #F39C12; line-height: 1;">
+                    <field name="total_borrowed"/>
+                  </div>
+                  <div style="font-size: 13px; color: #888; margin-top: 6px; margin-bottom: 16px;">Sedang Dipinjam</div>
+                  <button name="action_view_borrowed" type="object"
+                    style="font-size: 12px; padding: 5px 14px; border-radius: 6px; border: 1.5px solid #F39C12; color: #F39C12; background: transparent; cursor: pointer;">
+                    Lihat Detail
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6" style="padding: 0 8px 16px;">
+                <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #E74C3C; padding: 24px 20px;">
+                  <div style="font-size: 36px; font-weight: 700; color: #E74C3C; line-height: 1;">
+                    <field name="total_overdue"/>
+                  </div>
+                  <div style="font-size: 13px; color: #888; margin-top: 6px; margin-bottom: 16px;">Telat Dikembalikan</div>
+                  <button name="action_view_overdue" type="object"
+                    style="font-size: 12px; padding: 5px 14px; border-radius: 6px; border: 1.5px solid #E74C3C; color: #E74C3C; background: transparent; cursor: pointer;">
+                    Lihat Detail
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6" style="padding: 0 8px 16px;">
+                <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #8E44AD; padding: 24px 20px;">
+                  <div style="font-size: 36px; font-weight: 700; color: #8E44AD; line-height: 1;">
+                    <field name="total_returned_today"/>
+                  </div>
+                  <div style="font-size: 13px; color: #888; margin-top: 6px;">Dikembalikan Hari Ini</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_library_dashboard" model="ir.actions.server">
+    <field name="name">Dashboard</field>
+    <field name="model_id" ref="model_library_dashboard"/>
+    <field name="state">code</field>
+    <field name="code">
+dashboard = env['library.dashboard'].search([], limit=1)
+if not dashboard:
+    dashboard = env['library.dashboard'].create({'name': 'Dashboard'})
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Dashboard',
+    'res_model': 'library.dashboard',
+    'view_mode': 'form',
+    'res_id': dashboard.id,
+    'views': [(False, 'form')],
+    'target': 'main',
+}
+    </field>
+  </record>
+
+  <menuitem
+    id="menu_library_dashboard"
+    name="Dashboard"
+    parent="menu_library_root"
+    action="action_library_dashboard"
+    sequence="1"/>
+</odoo>
